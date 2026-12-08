@@ -1,6 +1,6 @@
 # AI
 
-[ridgewood-nj-marketing-mcp/AI](ridgewood-nj-marketing-mcp/AI)
+[ridgewood-nj-marketing-mcp/AI](../ridgewood-nj-marketing-mcp/AI)
 
 
 ```
