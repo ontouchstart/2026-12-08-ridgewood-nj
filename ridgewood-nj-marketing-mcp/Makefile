@@ -9,28 +9,22 @@ up:
 down:
 	docker compose down
 
-test:	curl-test mcp-test mcp-client-test
+test:	curl-test mcp-test mcp-test-sse mcp-test-errors mcp-client-test
 
 cargo-check:
-	docker compose run --rm ridgewood_marketing_api cargo check 1> ridgewood_marketing_api-cargo-check.1 2> ridgewood_marketing_api-cargo-check.2
-	docker compose run --rm ridgewood_web_api cargo check 1> ridgewood_web_api-cargo-check.1 2> ridgewood_web_api-cargo-check.2
-	docker compose run --rm ridgewood_e2e_test cargo check 1> ridgewood_e2e_test-cargo-check.1 2> ridgewood_e2e_test-cargo-check.2
+	docker compose run --rm ridgewood_mcp_server cargo check 1> ridgewood_mcp_server-cargo-check.1 2> ridgewood_mcp_server-cargo-check.2
 	docker compose run --rm ridgewood_mcp_client cargo check 1> ridgewood_mcp_client-cargo-check.1 2> ridgewood_mcp_client-cargo-check.2
 
 cargo-build:
-	docker compose run --rm ridgewood_marketing_api cargo build 1> ridgewood_marketing_api-cargo-build.1 2> ridgewood_marketing_api-cargo-build.2
-	docker compose run --rm ridgewood_web_api cargo build 1> ridgewood_web_api-cargo-build.1 2> ridgewood_web_api-cargo-build.2
-	docker compose run --rm ridgewood_e2e_test cargo build 1> ridgewood_e2e_test-cargo-build.1 2> ridgewood_e2e_test-cargo-build.2
+	docker compose run --rm ridgewood_mcp_server cargo build 1> ridgewood_mcp_server-cargo-build.1 2> ridgewood_mcp_server-cargo-build.2
 	docker compose run --rm ridgewood_mcp_client cargo build 1> ridgewood_mcp_client-cargo-build.1 2> ridgewood_mcp_client-cargo-build.2
 
 cargo-test:
-	docker compose run --rm ridgewood_marketing_api cargo test -- --no-capture 1> ridgewood_marketing_api-cargo-test.1 2> ridgewood_marketing_api-cargo-test.2
-	docker compose run --rm ridgewood_web_api cargo test -- --no-capture 1> ridgewood_web_api-cargo-test.1 2> ridgewood_web_api-cargo-test.2
-	docker compose run --rm ridgewood_e2e_test cargo test -- --no-capture 1> ridgewood_e2e_test-cargo-test.1 2> ridgewood_e2e_test-cargo-test.2
+	docker compose run --rm ridgewood_mcp_server cargo test -- --no-capture 1> ridgewood_mcp_server-cargo-test.1 2> ridgewood_mcp_server-cargo-test.2
 	docker compose run --rm ridgewood_mcp_client cargo test -- --no-capture 1> ridgewood_mcp_client-cargo-test.1 2> ridgewood_mcp_client-cargo-test.2
 
 curl-test: 
-	curl -s http://localhost:3000/towns/ridgewood | jq .
+	curl -s http://localhost:3000/mcp/tools | jq .
 
 mcp-test: mcp-test-base mcp-test-sse mcp-test-errors
 
@@ -46,21 +40,15 @@ mcp-test-sse:
 
 mcp-test-errors:
 	@echo "Testing Error: Non-existent tool:"
-	curl -sX POST http://localhost:3000/mcp/message -H "Content-Type: application/json" -d '{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "non_existent_tool", "arguments": {"town_name": "Ridgewood"}}}' 
+	curl -sX POST http://localhost:3000/mcp/message -H "Content-Type: application/json" -d '{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "arguments": {"town_name": "Ridgewood"}}' 
 	@echo "Testing Error: Missing parameters:"
-	curl -sX POST http://localhost:3000/mcp/message -H "Content-Type: application/json" -d '{"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "get_influencers"}}' 
+	curl -sX POST http://localhost:3000/mcp/message -H "Content-Type: application/json" -d '{"jsonrpc": "2.0", "id": 5, "method": "tools/call"}' 
 
 mcp-client-test:
 	docker compose run --rm ridgewood_mcp_client cargo run 1> mcp-client-test.1 2> mcp-client-test.2
 
-ridgewood_marketing_api_dev:
-	docker compose run --rm ridgewood_marketing_api bash
-
-ridgewood_web_api_dev:
-	docker compose run --rm ridgewood_web_api bash
-
-ridgewood_e2e_test_dev:
-	docker compose run --rm ridgewood_e2e_test bash
+ridgewood_mcp_server_dev:
+	docker compose run --rm ridgewood_mcp_server bash
 
 build:
 	docker compose build

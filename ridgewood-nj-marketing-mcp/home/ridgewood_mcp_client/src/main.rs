@@ -6,7 +6,7 @@ use std::env;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let base_url = env::var("WEB_API_URL").unwrap_or_else(|_| "http://localhost:3000".to_string());
+    let base_url = env::var("MPC_SERVER_URL").unwrap_or_else(|_| "http://localhost:3000".to_string());
     let mcp_url = format!("{}/mcp", base_url);
     
     println!("Connecting to MCP Server at: {}", mcp_url);

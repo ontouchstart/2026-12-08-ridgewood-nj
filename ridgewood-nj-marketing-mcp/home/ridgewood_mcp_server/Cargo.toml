@@ -1,5 +1,5 @@
 [package]
-name = "ridgewood_web_api"
+name = "ridgewood_mcp_server"
 version = "0.1.0"
 edition = "2024"
 

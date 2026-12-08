@@ -1,5 +1,4 @@
 include:
   - ridgewood_marketing_api.yml
-  - ridgewood_web_api.yml
-  - ridgewood_e2e_test.yml
+  - ridgewood_mcp_server.yml
   - ridgewood_mcp_client.yml

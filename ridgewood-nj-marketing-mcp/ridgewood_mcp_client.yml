@@ -4,9 +4,9 @@ services:
       context: .
       dockerfile: ridgewood_mcp_client.dockerfile
     depends_on:
-      - ridgewood_web_api
+      - ridgewood_mcp_server
     environment:
-      - WEB_API_URL=http://ridgewood_web_api:3000
+      - MCP_SERVER_URL=http://ridgewood_mcp_server:3000
       - CARGO_TARGET_DIR=/var/tmp/cargo-target
     volumes:
       - ./home:/home
