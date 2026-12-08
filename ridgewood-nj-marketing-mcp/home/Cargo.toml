@@ -1,0 +1,8 @@
+[workspace]
+members = [
+    "ridgewood_marketing_api",
+    "ridgewood_web_api",
+    "ridgewood_e2e_test",
+    "ridgewood_mcp_client",
+]
+resolver = "2"
